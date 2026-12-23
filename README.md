@@ -19,14 +19,17 @@ npm run build    # static site in dist/, ready for any static web host
 - `src/styles.css`: styles
 - `src/App.tsx`: opening switcher, line picker, mode toggle, footer
 - `src/components/Board.tsx`: tap-to-move board, flipped for Black
-- `src/components/Drill.tsx`: drill loop (opponent moves play automatically, Learn and Test modes, Again/Next/Random)
+- `src/components/Drill.tsx`: drill loop (opponent moves play automatically, Learn and Test modes, Again/Next/Random/Play on)
+- `src/components/PlayGame.tsx`: a game against the engine, from move one or from the end of a line
+- `src/components/MoveList.tsx`: numbered move list
 - `src/components/About.tsx`: About panel with the license notices
-- `src/about.ts`: author name and source-code link shown in the About panel
+- `src/about.ts`: author name, source-code link and Stockfish links shown in the About panel
 - `src/data/openings.ts`: the opening lines (data only)
 - `src/lib/lines.ts`: turns move lists into positions and stops with an error on an illegal move
+- `src/lib/engine.ts`: runs Stockfish in a Web Worker (loaded only when a game starts) and sets the strength levels
+- `public/engine/`: the stockfish.js lite single-threaded files, unchanged, with their LICENSE, AUTHORS and a README giving the version and source. Vite serves this folder as-is at `/engine/`.
 - `LICENSE`: full GPL v3 text
 - `PROJECT.md`: the plan
-- `engine/`: added in version 2 (Stockfish files and their license)
 
 ## License
 
@@ -36,6 +39,7 @@ This program is free software: you can redistribute it and/or modify it under th
 
 ## Credits
 
+- Engine: [Stockfish](https://stockfishchess.org) via [stockfish.js](https://github.com/nmrugg/stockfish.js) ([v19.0.2 release](https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.2)), licensed GPL v3. See [public/engine/README.md](public/engine/README.md).
 - Move rules: [chess.js](https://github.com/jhlywa/chess.js), BSD 2-Clause license
 - UI: [React](https://react.dev), MIT license
 - Build tooling: [Vite](https://vite.dev), MIT license

@@ -216,3 +216,31 @@ header h1 { font-size: 1.1rem; margin: 0 0 0.5rem; color: var(--muted); font-wei
 .about dt { color: var(--muted); }
 .about dd { margin: 0; overflow-wrap: anywhere; }
 .about a { color: #8ab4f8; }
+
+button.primary { background: #2f6fd6; border-color: #2f6fd6; color: #fff; }
+button:disabled { opacity: 0.5; cursor: default; }
+.end-actions { flex-wrap: wrap; justify-content: center; }
+
+.game-bar {
+  width: var(--board);
+  min-width: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.game-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.setup {
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.setup h2 { margin: 0; font-size: 1.05rem; }
+.setup .field { display: flex; flex-direction: column; gap: 0.35rem; color: var(--muted); font-size: 0.9rem; }
+.setup .segmented { color: var(--text); }
+.setup select { color: var(--text); }
+.setup .segmented button { flex: 1; }

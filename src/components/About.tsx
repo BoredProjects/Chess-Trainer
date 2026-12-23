@@ -17,7 +17,7 @@
  */
 
 import { useEffect } from 'react';
-import { AUTHOR, LICENSE_URL, SOURCE_URL, YEAR } from '../about';
+import { AUTHOR, LICENSE_URL, SOURCE_URL, STOCKFISH_JS_URL, STOCKFISH_URL, YEAR } from '../about';
 
 /** The About panel: copyright, no-warranty notice, license and source links. */
 export function About({ onClose }: { onClose: () => void }) {
@@ -56,6 +56,21 @@ export function About({ onClose }: { onClose: () => void }) {
           <dd>
             <a href={SOURCE_URL} target="_blank" rel="noreferrer">
               {SOURCE_URL}
+            </a>
+          </dd>
+        </dl>
+        <p>Engine: Stockfish, via stockfish.js (GPL v3)</p>
+        <dl>
+          <dt>Stockfish</dt>
+          <dd>
+            <a href={STOCKFISH_URL} target="_blank" rel="noreferrer">
+              {STOCKFISH_URL}
+            </a>
+          </dd>
+          <dt>stockfish.js</dt>
+          <dd>
+            <a href={STOCKFISH_JS_URL} target="_blank" rel="noreferrer">
+              {STOCKFISH_JS_URL}
             </a>
           </dd>
         </dl>

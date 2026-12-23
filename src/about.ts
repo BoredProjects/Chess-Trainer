@@ -21,3 +21,6 @@ export const AUTHOR = 'Dean';
 export const SOURCE_URL = 'https://github.com/BoredProjects/Chess-Trainer';
 export const LICENSE_URL = 'https://www.gnu.org/licenses/gpl-3.0.html';
 export const YEAR = 2026;
+
+export const STOCKFISH_URL = 'https://stockfishchess.org';
+export const STOCKFISH_JS_URL = 'https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.2';

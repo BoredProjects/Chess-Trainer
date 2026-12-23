@@ -21,6 +21,7 @@ import type { Square } from 'chess.js';
 import type { Color } from '../data/openings';
 import { START_FEN, type Line } from '../lib/lines';
 import { Board } from './Board';
+import { MoveList } from './MoveList';
 
 export type Mode = 'learn' | 'test';
 
@@ -34,10 +35,12 @@ interface DrillProps {
   onAgain: () => void;
   onNext: () => void;
   onRandom: () => void;
+  /** Keep playing the final position against the engine. */
+  onPlayOn: () => void;
 }
 
 /** One run through one line. Remount (change its key) to restart. */
-export function Drill({ line, color, mode, onAgain, onNext, onRandom }: DrillProps) {
+export function Drill({ line, color, mode, onAgain, onNext, onRandom, onPlayOn }: DrillProps) {
   const [ply, setPly] = useState(0);
   const [misses, setMisses] = useState(0);
   const [mistakes, setMistakes] = useState(0);
@@ -104,30 +107,11 @@ export function Drill({ line, color, mode, onAgain, onNext, onRandom }: DrillPro
           <button onClick={onAgain}>Again</button>
           <button onClick={onNext}>Next</button>
           <button onClick={onRandom}>Random</button>
+          <button className="primary" onClick={onPlayOn}>Play on vs engine</button>
         </div>
       )}
 
-      <MoveList line={line} ply={ply} />
+      <MoveList sans={line.plies.slice(0, ply).map((p) => p.san)} />
     </div>
-  );
-}
-
-function MoveList({ line, ply }: { line: Line; ply: number }) {
-  const played = line.plies.slice(0, ply);
-  if (played.length === 0) return <ol className="moves empty" />;
-  const rows: string[][] = [];
-  played.forEach((p, i) => {
-    if (i % 2 === 0) rows.push([p.san]);
-    else rows[rows.length - 1].push(p.san);
-  });
-  return (
-    <ol className="moves">
-      {rows.map(([w, b], i) => (
-        <li key={i}>
-          <span>{w}</span>
-          <span>{b ?? ''}</span>
-        </li>
-      ))}
-    </ol>
   );
 }
