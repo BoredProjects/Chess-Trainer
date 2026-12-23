@@ -18,6 +18,6 @@
 
 /** Fill these in before publishing (see the License checklist in PROJECT.md). */
 export const AUTHOR = 'Dean';
-export const SOURCE_URL = '<link to my GitHub repo>';
+export const SOURCE_URL = 'https://github.com/BoredProjects/Chess-Trainer';
 export const LICENSE_URL = 'https://www.gnu.org/licenses/gpl-3.0.html';
 export const YEAR = 2026;
