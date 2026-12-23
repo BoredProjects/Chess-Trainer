@@ -1,0 +1,2 @@
+# Third-party engine files must stay byte-for-byte unchanged: no line-ending conversion.
+public/engine/** -text
